@@ -9,6 +9,9 @@ enableRobotsTXT = true
 [markup.goldmark.renderer]
   unsafe = true
 
+[languages.de]
+  languageDirection = 'ltr'
+
 [outputs]
   home = ['html', 'rss']
   section = ['html', 'rss']

@@ -13,6 +13,12 @@ interface SpecificResource {
 interface BodyResource {
   id?: string;
   label?: string;
+  type?: string;
+  value?: string;
+  format?: string;
+  language?: string;
+  textDirection?: string;
+  purpose?: string;
 }
 
 interface Annotation {
@@ -22,7 +28,6 @@ interface Annotation {
   created?: string;
   body?: BodyResource[] | BodyResource;
   target?: SpecificResource | string;
-  videoId?: string;
 }
 
 interface AnnotationPage {
@@ -72,7 +77,7 @@ function buildCard(annotation: Annotation): HTMLElement {
       ? ({ source: annotation.target } as SpecificResource)
       : (annotation.target ?? { source: '' });
   const source = target.source ?? '';
-  const videoId = annotation.videoId || extractVideoId(source);
+  const videoId = extractVideoId(source);
   const start = extractStart(target.selector);
 
   const bodies = Array.isArray(annotation.body)
@@ -275,6 +280,12 @@ function renderCrazywall(): void {
     board;
   const fragment = document.createDocumentFragment();
   items.forEach((annotation) => {
+    const motivations = Array.isArray(annotation.motivation)
+      ? annotation.motivation
+      : [annotation.motivation];
+    if (motivations.includes('commenting')) {
+      return;
+    }
     fragment.appendChild(buildCard(annotation));
   });
   target.appendChild(fragment);

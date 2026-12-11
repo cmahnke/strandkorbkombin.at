@@ -36,14 +36,28 @@
         "label" $targetLabel
       ) -}}
     {{- end -}}
+    {{- $annotationID := printf "%s#annotation-%s" $pageIRI ($a.id | default $videoID) -}}
     {{- $items = $items | append (dict
-      "id" (printf "%s#annotation-%s" $pageIRI ($a.id | default $videoID))
+      "id" $annotationID
       "type" "Annotation"
       "motivation" "linking"
       "created" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
       "body" $bodies
       "target" $target
-      "videoId" $videoID
+    ) -}}
+    {{- $items = $items | append (dict
+      "id" (printf "%s-comment" $annotationID)
+      "type" "Annotation"
+      "motivation" "commenting"
+      "created" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+      "body" (dict
+        "type" "TextualBody"
+        "value" $page.Content
+        "format" "text/html"
+        "language" site.Language.Lang
+        "textDirection" site.Language.LanguageDirection
+      )
+      "target" $target
     ) -}}
   {{- end -}}
 {{- end -}}
@@ -51,7 +65,8 @@
   "@context" "http://www.w3.org/ns/anno.jsonld"
   "id" (printf "%sannotations.json" $page.Permalink)
   "type" "AnnotationPage"
+  "creator" (dict "id" site.BaseURL "type" "Organization" "name" site.Title "homepage" site.BaseURL)
+  "generator" (dict "id" "https://gohugo.io/" "type" "Software" "name" "Hugo")
   "partOf" (dict "id" $page.Permalink "type" "AnnotationCollection" "label" $page.Title "language" (site.Language.Lang))
-  "publisher" (dict "id" site.BaseURL "label" site.Title)
   "items" $items
 -}}
