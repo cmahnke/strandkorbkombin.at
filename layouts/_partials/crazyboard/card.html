@@ -1,0 +1,23 @@
+{{- $page := .page -}}
+{{- $h := int (hash.FNV32a $page.RelPermalink) -}}
+{{- $rot := div (sub (mod $h 120) 60) 10.0 -}}
+{{- $x := sub (mod (div $h 13) 21) 10 -}}
+{{- $y := sub (mod (div $h 29) 21) 10 -}}
+{{- $tints := slice "#fffdf5" "#fdf4de" "#f3f7ef" "#fdf0ea" -}}
+{{- $tint := index $tints (mod (div $h 7) (len $tints)) -}}
+<article class="crazyboard-card crazyboard-card-clickable" style="--card-rot: {{ $rot }}deg; --card-x: {{ $x }}px; --card-y: {{ $y }}px; --card-bg: {{ $tint }};">
+  <span class="crazyboard-pin" aria-hidden="true"></span>
+  <h2 class="crazyboard-card-title">
+    <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+  </h2>
+  {{- with $page.Description }}
+    <p class="crazyboard-card-text">{{ . }}</p>
+  {{- else }}
+    {{- with $page.Summary }}
+      <p class="crazyboard-card-text">{{ . | plainify }}</p>
+    {{- end }}
+  {{- end }}
+  <p class="crazyboard-card-more">
+    <a href="{{ $page.RelPermalink }}">{{ i18n "readmore" }}</a>
+  </p>
+</article>

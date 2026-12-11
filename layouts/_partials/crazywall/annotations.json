@@ -1,0 +1,57 @@
+{{- $page := . -}}
+{{- $cw := $page.Params.crazywall -}}
+{{- $items := slice -}}
+{{- if $cw -}}
+  {{- $pageIRI := $page.Permalink -}}
+  {{- $targetEntity := "" -}}
+  {{- $targetLabel := "" -}}
+  {{- with $cw.target -}}
+    {{- $targetEntity = .wikidata -}}
+    {{- $targetLabel = .label | default "IKEA-Katalog" -}}
+  {{- end -}}
+  {{- range $a := $cw.annotations -}}
+    {{- $url := $a.url -}}
+    {{- $videoID := "" -}}
+    {{- if findRE `youtu\.be/` $url -}}
+      {{- $videoID = replaceRE `.*youtu\.be/([\w-]+).*` "$1" $url -}}
+    {{- else -}}
+      {{- $videoID = replaceRE `.*[?&]v=([\w-]+).*` "$1" $url -}}
+    {{- end -}}
+    {{- $target := dict "type" "SpecificResource" "source" $url -}}
+    {{- with $a.start -}}
+      {{- if gt . 0 -}}
+        {{- $target = merge $target (dict "selector" (dict "type" "FragmentSelector" "conformsTo" "http://www.w3.org/TR/media-frags/" "value" (printf "t=%d" .))) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $bodies := slice -}}
+    {{- with $a.wikidata -}}
+      {{- $bodies = $bodies | append (dict
+        "id" (printf "http://www.wikidata.org/entity/%s" .)
+        "label" ($a.label | default $videoID)
+      ) -}}
+    {{- end -}}
+    {{- with $targetEntity -}}
+      {{- $bodies = $bodies | append (dict
+        "id" (printf "http://www.wikidata.org/entity/%s" .)
+        "label" $targetLabel
+      ) -}}
+    {{- end -}}
+    {{- $items = $items | append (dict
+      "id" (printf "%s#annotation-%s" $pageIRI ($a.id | default $videoID))
+      "type" "Annotation"
+      "motivation" "linking"
+      "created" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
+      "body" $bodies
+      "target" $target
+      "videoId" $videoID
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- return dict
+  "@context" "http://www.w3.org/ns/anno.jsonld"
+  "id" (printf "%sannotations.json" $page.Permalink)
+  "type" "AnnotationPage"
+  "partOf" (dict "id" $page.Permalink "type" "AnnotationCollection" "label" $page.Title "language" (site.Language.Lang))
+  "publisher" (dict "id" site.BaseURL "label" site.Title)
+  "items" $items
+-}}

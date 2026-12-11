@@ -1,0 +1,1 @@
+{{- partial "crazywall/annotations.json" . | jsonify (dict "indent" "  ") -}}

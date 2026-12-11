@@ -1,0 +1,56 @@
+/*
+ * Site footer styles. Consolidated from the base theme's footer
+ * stylesheets (themes/projektemacher-base/assets/scss/footer.scss and
+ * coder/_footer.scss) after the coder modules were dropped from
+ * base.scss. Colors/fonts are the resolved site defaults (hugo.toml
+ * defines no [params.style] overrides).
+ */
+
+.footer {
+  width: 100%;
+  text-align: center;
+  font-family: lato, helvetica, sans-serif;
+  line-height: 2rem;
+  margin-bottom: 1rem;
+
+  a {
+    color: #1565c0;
+  }
+}
+
+.footer-container {
+  font-size: x-small;
+  margin-top: 0.8em;
+  text-align: center;
+
+  p {
+    margin: auto;
+
+    &.projektemacher {
+      margin: 0.6em 0;
+
+      img {
+        vertical-align: bottom;
+      }
+    }
+
+    &.copyright {
+      margin: 0.6em 0;
+    }
+
+    &.cc {
+      color: #aaa6ab;
+      padding-bottom: 0.4em;
+    }
+  }
+
+  .footer-link-cm {
+    color: inherit;
+    text-decoration: inherit;
+
+    &:hover {
+      color: inherit;
+      text-decoration: inherit;
+    }
+  }
+}

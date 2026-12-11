@@ -1,0 +1,17 @@
+{{ define "title" }}
+  {{ .Title }} · {{ site.Title }}
+{{ end }}
+{{ define "content" }}
+  <div class="crazyboard">
+    <div class="crazyboard-board">
+      {{- with .Content }}
+        <div class="crazyboard-note">
+          {{ . }}
+        </div>
+      {{- end }}
+      {{- range $i, $page := .Pages }}
+        {{- partial "crazyboard/card.html" (dict "page" $page "index" $i) }}
+      {{- end }}
+    </div>
+  </div>
+{{ end }}

@@ -15,6 +15,16 @@ enableRobotsTXT = true
   taxonomy = ['html', 'rss']
   term = ['html', 'rss']
 
+[mediaTypes."application/ld+json"]
+  suffixes = ['json', 'jsonld']
+
+[outputFormats.annotations]
+  mediaType = 'application/ld+json'
+  baseName = 'annotations'
+  isPlainText = true
+  isHTML = false
+  notAlternative = true
+
 [params.webmentions]
   # Webmention/pingback endpoint (collected by the projektemacher webmention
   # service). Received mentions live in 'data/webmentions/mentions.json'

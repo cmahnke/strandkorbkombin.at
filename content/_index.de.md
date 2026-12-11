@@ -22,3 +22,7 @@ Letztendlich steht hierbei der Strandkorb für das menschliche Streben nach Glü
 ## Das Kombinat
 
 Das Kombinat soll den Prozess auf eine "industrielle" Ebene heben. Dabei wird hier der Begriff des [Kombinats](https://de.wikipedia.org/wiki/Kombinat) verwendet da dieser nicht nur eine horizontale und vertikale Integration beinhaltet, sondern neben der Produktion auch Forschung und Entwicklung beinhaltet.
+
+## Pareidolia
+
+Gesichter und Objekte, wo keine sind: Der Bereich [Pareidolia](/pareidolia/) versammelt am Crazyboard Fundstücke bekannter Dinge an unwahrscheinlichen Orten. Der erste Fall: der IKEA-Katalog in visuellen Medien.

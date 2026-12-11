@@ -1,0 +1,48 @@
+{{ define "title" }}
+  {{ .Title }} · {{ site.Title }}
+{{ end }}
+{{ define "content" }}
+  {{- if .Params.crazywall }}
+    {{- $data := partial "crazywall/annotations.json" $ -}}
+    <div class="crazyboard crazywall">
+      <div class="crazyboard-board" id="crazywall">
+        <svg class="crazywall-strings" aria-hidden="true"></svg>
+        <div class="crazywall-videos" id="crazywall-videos">
+          <noscript>
+            <ul class="crazywall-fallback">
+              {{- range .Params.crazywall.annotations }}
+                <li>
+                  <a href="{{ .url }}"{{ if strings.HasPrefix .url "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label | default .url }}</a>
+                </li>
+              {{- end }}
+            </ul>
+          </noscript>
+        </div>
+        {{- with .Params.crazywall.target }}
+          <aside class="crazyboard-card crazywall-center" id="crazywall-center" style="--card-rot: -0.8deg; --card-x: 0px; --card-y: 0px; --card-bg: #fffdf5;">
+            <span class="crazyboard-pin" aria-hidden="true"></span>
+            <h1 class="crazywall-title-heading">{{ $.Title }}</h1>
+            <div class="crazywall-title-body">
+              {{ $.Content }}
+            </div>
+            <p class="crazywall-identity">
+              {{- if .wikidata -}}
+                <a class="crazywall-chip crazywall-chip-target" href="https://www.wikidata.org/wiki/{{ .wikidata }}" target="_blank" rel="noopener noreferrer">
+                  <span class="crazywall-identity-label">{{ .label | default .wikidata }}</span>
+                  <span class="crazywall-identity-qid">{{ .wikidata }}</span>
+                </a>
+              {{- else -}}
+                <span class="crazywall-identity-label">{{ .label }}</span>
+              {{- end -}}
+            </p>
+          </aside>
+        {{- end }}
+        <script type="application/ld+json" id="crazywall-data">{{ $data | jsonify (dict "indent" "  ") | safeJS }}</script>
+      </div>
+    </div>
+  {{- else }}
+    <div class="pareidolia-paper">
+      {{ partial "page.html" . }}
+    </div>
+  {{- end }}
+{{ end }}

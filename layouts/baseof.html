@@ -10,10 +10,10 @@
     {{- partial "html/head/style.html" (dict "context" . "css" "css/style.css") -}}
     {{- partial "html/head/script.html" (dict "context" . "js" (partial "html/head/iiif-js.html" .)) -}}
 </head>
-{{- $book := and (eq .Params.layout "book") (eq .Params.bookLeaves "self") -}}
+{{- $book := and (eq .Layout "book") (eq .Params.bookLeaves "self") -}}
 {{ block "body" . }}
     {{- $class := "" -}}
-    {{- if and (eq .Params.layout "book") (eq .Params.bookLeaves "self") -}}
+    {{- if and (eq .Layout "book") (eq .Params.bookLeaves "self") -}}
         {{- $class = "book-page" -}}
     {{- end -}}
     {{- with .Page.File -}}
@@ -24,6 +24,12 @@
     {{- if .Params.metaPage -}}
         {{- $class = printf "%s %s" $class "meta" -}}
     {{ end }}
+    {{- if .Params.crazywall -}}
+        {{- $class = printf "%s %s" $class "crazywall-full" -}}
+    {{- end }}
+    {{- if eq .Layout "crazyboard" -}}
+        {{- $class = printf "%s %s" $class "crazyboard-full" -}}
+    {{- end }}
     <body class="home blog {{ $class }}">
     <a class="skip-link" href="#main">{{ i18n "skipToContent" }}</a>
 {{ end }}

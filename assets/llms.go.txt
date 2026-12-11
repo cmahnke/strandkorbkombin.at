@@ -42,8 +42,9 @@
   {{- if .Sitemap.Disable }}{{ continue }}{{ end }}
   {{- if isset .Params "news" }}{{ if not .Params.news }}{{ continue }}{{ end }}{{ end }}
   {{- if isset .Params "archive" }}{{ if not .Params.archive }}{{ continue }}{{ end }}{{ end }}
+  {{- $page := . }}
   {{- with .OutputFormats.Get "html" }}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+- [{{ $page.Title }}]({{ .Permalink }}){{ with $page.Description }}: {{ . }}{{ end }}
   {{- end }}
 {{- end }}
 {{- $sections := slice }}
@@ -58,8 +59,9 @@
 ## Sections
 
 {{- range $sections }}
+  {{- $section := . }}
   {{- with .OutputFormats.Get "html" }}
-- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+- [{{ $section.Title }}]({{ .Permalink }}){{ with $section.Description }}: {{ . }}{{ end }}
   {{- end }}
 {{- end }}
 {{- end }}
