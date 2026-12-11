@@ -109,12 +109,23 @@ function buildCard(annotation: Annotation): HTMLElement {
   title.className = 'crazyboard-card-title';
   const titleText = bodies[0]?.label ?? source;
   if (titleText) {
-    const targetBody = bodies[bodies.length - 1];
-    const targetQid =
-      targetBody?.id && targetBody.id.includes('wikidata.org') ? wikidataQid(targetBody.id) : '';
-    title.textContent = targetQid ? `${titleText} (${targetQid})` : titleText;
+    title.textContent = titleText;
   }
   card.appendChild(title);
+
+  // The item's own Wikidata entity as a plain link below the title
+  const own = bodies[0];
+  if (own?.id && own.id.includes('wikidata.org')) {
+    const wikidata = document.createElement('p');
+    wikidata.className = 'crazywall-card-wikidata';
+    const anchor = document.createElement('a');
+    anchor.href = own.id.replace('http://', 'https://');
+    anchor.textContent = wikidataQid(own.id);
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    wikidata.appendChild(anchor);
+    card.appendChild(wikidata);
+  }
 
   if (videoId) {
     const videoLink = document.createElement('a');
@@ -144,21 +155,6 @@ function buildCard(annotation: Annotation): HTMLElement {
 
   const meta = document.createElement('p');
   meta.className = 'crazywall-card-meta';
-  bodies.forEach((body, index) => {
-    if (!body.id || !body.id.includes('wikidata.org')) {
-      return;
-    }
-    const qid = wikidataQid(body.id);
-    const chip = document.createElement('a');
-    chip.className =
-      index === bodies.length - 1 ? 'crazywall-chip crazywall-chip-target' : 'crazywall-chip';
-    chip.href = body.id.replace('http://', 'https://');
-    chip.title = body.label ?? qid;
-    chip.textContent = qid;
-    chip.target = '_blank';
-    chip.rel = 'noopener noreferrer';
-    meta.appendChild(chip);
-  });
   if (start > 0) {
     const stamp = document.createElement('span');
     stamp.className = 'crazywall-stamp';
@@ -216,6 +212,18 @@ function drawStrings(board: HTMLElement): void {
   if (!(svg instanceof SVGSVGElement) || !(center instanceof HTMLElement)) {
     return;
   }
+  // Pin position (top center) in board coordinates, from the
+  // post-transform box so rotated/translated cards are measured
+  // as they are displayed
+  function pinPoint(el: HTMLElement): { x: number; y: number } {
+    const boardRect = board.getBoundingClientRect();
+    const rect = el.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2 - boardRect.left,
+      y: rect.top - boardRect.top,
+    };
+  }
+
   const width = board.offsetWidth;
   const height = board.offsetHeight;
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -224,16 +232,10 @@ function drawStrings(board: HTMLElement): void {
   while (svg.firstChild) {
     svg.removeChild(svg.firstChild);
   }
-  const from = {
-    x: center.offsetLeft + center.offsetWidth / 2,
-    y: center.offsetTop,
-  };
+  const from = pinPoint(center);
   const cards = (videos ?? board).querySelectorAll<HTMLElement>('.crazywall-card');
   cards.forEach((card, index) => {
-    const to = {
-      x: card.offsetLeft + card.offsetWidth / 2,
-      y: card.offsetTop + card.offsetHeight,
-    };
+    const to = pinPoint(card);
     const dx = to.x - from.x;
     const dy = to.y - from.y;
     const sag = Math.hypot(dx, dy) * 0.12 + 8;
@@ -291,10 +293,22 @@ function renderCrazywall(): void {
   target.appendChild(fragment);
   board.addEventListener('click', playInline);
 
+  // Cards move on hover (straighten, lift, scale) and their sizes
+  // settle after fonts and thumbnails arrive — keep the strings
+  // attached to the pins through all of it
+  const cards = board.querySelectorAll<HTMLElement>('.crazyboard-card');
+  const redraw = () => drawStrings(board);
+  cards.forEach((card) => {
+    card.addEventListener('mouseenter', redraw);
+    card.addEventListener('mouseleave', redraw);
+    card.addEventListener('transitionend', redraw);
+  });
+
   syncBoardMetrics(board);
   if (typeof ResizeObserver !== 'undefined') {
     const observer = new ResizeObserver(() => syncBoardMetrics(board));
     observer.observe(board);
+    cards.forEach((card) => observer.observe(card));
   } else {
     window.addEventListener('resize', () => syncBoardMetrics(board));
   }

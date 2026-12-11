@@ -21,6 +21,14 @@ $book-spine: #3a332b;
   height: 100%;
 }
 
+// The viewer's base rule vertically centers its rows (column
+// direction keeps `justify-content: center`); once the stack is
+// taller than the viewport — more than two leaves — the first
+// rows overflow the top and become unreachable. Anchor instead.
+.book-reader .archive-scan-viewer[data-continuous] {
+  justify-content: flex-start;
+}
+
 // The original (pre-effect) leaf content keeps the page look
 // if the script fails or has not run yet
 .book-reader .book-leaf {
@@ -38,7 +46,9 @@ $book-spine: #3a332b;
   flex: 1 1 auto;
   flex-direction: column;
   font-family: Lora, Georgia, "Times New Roman", serif;
-  font-size: 1.6rem;
+  // Reading size matches the site's normal text (cards run
+  // 1rem–1.1rem); 1.6rem rendered like large print
+  font-size: 1.1rem;
   line-height: 1.7;
 
   // Never taller than the window while the content fits:
@@ -201,3 +211,49 @@ body.book-page {
   margin-top: 1rem;
   text-align: center;
 }
+
+// Table of contents leaf: centered heading above dotted-leader
+// entries, like a classic book's Inhaltsverzeichnis
+.book-toc {
+  margin: 0 auto;
+  width: 70%;
+
+  h2 {
+    margin-bottom: 2rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    align-items: baseline;
+    display: flex;
+    gap: 0.4em;
+    margin-bottom: 0.5em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  .book-toc-leader {
+    border-bottom: 1px dotted rgb(44 38 32 / 0.6);
+    flex: 1;
+    min-width: 2rem;
+
+    // An empty baseline-aligned span puts its bottom edge on the
+    // text baseline; lift the dots into the x-height so they sit
+    // between baseline and the entry text
+    margin-bottom: 0.3em;
+  }
+}
+

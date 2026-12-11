@@ -1,3 +1,10 @@
+{{- $book := and (eq .Layout "book") (eq .Params.bookLeaves "self") -}}
+{{- $leaves := slice -}}
+{{- if $book -}}
+    {{- range $i, $part := split (printf "%s" .Content) "<hr" -}}
+        {{- $leaves = $leaves | append (printf "#book-leaf-%d" $i) -}}
+    {{- end -}}
+{{- end -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language.Lang }}">
 <head>
@@ -10,7 +17,6 @@
     {{- partial "html/head/style.html" (dict "context" . "css" "css/style.css") -}}
     {{- partial "html/head/script.html" (dict "context" . "js" (partial "html/head/iiif-js.html" .)) -}}
 </head>
-{{- $book := and (eq .Layout "book") (eq .Params.bookLeaves "self") -}}
 {{ block "body" . }}
     {{- $class := "" -}}
     {{- if and (eq .Layout "book") (eq .Params.bookLeaves "self") -}}
@@ -39,10 +45,7 @@
       <div class="book-leaf book-leaf-title" id="book-leaf-0">
         {{- partial "book/title-leaf.html" . -}}
       </div>
-      <div class="book-leaf book-leaf-content" id="book-leaf-1">
-        {{- partial "book/content-leaf.html" . -}}
-        {{ partial "footer.html" . }}
-      </div>
+      {{- partial "book/content-leaf.html" . -}}
 {{- else }}
     <header id="site-header" class="site-header">
       <div class='top-navigation'>
@@ -69,7 +72,7 @@
     <script type="text/javascript">
       window.addEventListener('DOMContentLoaded', (event) => {
         window.bookViewer('#book-{{ md5 .RelPermalink }}', {
-          pages: ['#book-leaf-0', '#book-leaf-1'],
+          pages: {{ $leaves }},
           preset: {{ .Params.preset | default "book-photo" }},
           seed: {{ .Params.seed | default "strandkorb-buch" }},
           continuous: true,

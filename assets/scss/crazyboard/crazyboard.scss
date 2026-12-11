@@ -267,28 +267,20 @@ $tape: rgb(255 255 255 / 0.55);
   margin: 0 0 0.75rem;
 }
 
-.crazywall-chip {
-  background: #f1ede2;
-  border: 1px solid rgb(44 38 32 / 0.2);
-  border-radius: 999px;
-  color: inherit;
-  font-family: ui-monospace, monospace;
-  font-size: 0.72rem;
-  padding: 0.1rem 0.55rem;
-  text-decoration: none;
+// Plain Wikidata link below a card's title
+.crazywall-card-wikidata {
+  margin: -0.25rem 0 0.75rem;
+  text-align: center;
 
-  &:hover,
-  &:focus-visible {
-    background: #e5dfcd;
-  }
-}
+  a {
+    color: inherit;
+    font-size: 0.8rem;
+    text-decoration: none;
 
-.crazywall-chip-target {
-  background: #fdeaea;
-
-  &:hover,
-  &:focus-visible {
-    background: #f8d7d7;
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -397,22 +389,13 @@ $tape: rgb(255 255 255 / 0.55);
   }
 
   .crazywall-identity {
-    margin: 1.25rem 0 0;
+    margin: 0 0 1rem;
     text-align: center;
 
-    .crazywall-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.85rem;
-      padding: 0.3rem 0.9rem;
+    a {
+      color: inherit;
+      font-size: 0.9rem;
     }
-  }
-
-  .crazywall-identity-qid {
-    font-family: ui-monospace, monospace;
-    font-size: 0.75rem;
-    opacity: 0.75;
   }
 }
 
