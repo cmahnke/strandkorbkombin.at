@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  HUGO_VERSION: 0.170.1
+  HUGO_VERSION: 0.172.0
   DEPENDENCY_MANAGER: npm
   PYTHON_VERSION: '3.13'
 
@@ -33,7 +33,7 @@ jobs:
           ./scripts/github-setup.sh
 
       - name: Setup Node.js
-        uses: actions/setup-node@v7.1.0
+        uses: actions/setup-node@v7.2.0
         with:
           node-version-file: '.nvmrc'
 
