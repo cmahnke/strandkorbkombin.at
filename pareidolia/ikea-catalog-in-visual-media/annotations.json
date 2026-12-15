@@ -1,0 +1,108 @@
+{
+  "@context": "http://www.w3.org/ns/anno.jsonld",
+  "creator": {
+    "homepage": "https://strandkorbkombin.at/",
+    "id": "https://strandkorbkombin.at/",
+    "name": "Strandkorb-Kombinat",
+    "type": "Organization"
+  },
+  "generator": {
+    "id": "https://gohugo.io/",
+    "name": "Hugo",
+    "type": "Software"
+  },
+  "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/annotations.json",
+  "items": [
+    {
+      "body": [
+        {
+          "id": "http://www.wikidata.org/entity/Q7311802",
+          "label": "Röyksopp – Remind Me (Musikvideo)"
+        },
+        {
+          "id": "http://www.wikidata.org/entity/Q2941621",
+          "label": "IKEA-Katalog"
+        }
+      ],
+      "created": "2026-12-10T00:00:00Z",
+      "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/#annotation-remind-me",
+      "motivation": "linking",
+      "target": {
+        "selector": {
+          "conformsTo": "http://www.w3.org/TR/media-frags/",
+          "type": "FragmentSelector",
+          "value": "t=29"
+        },
+        "source": "https://www.youtube.com/watch?v=iQpXcLD4wHk",
+        "type": "SpecificResource"
+      },
+      "type": "Annotation"
+    },
+    {
+      "body": {
+        "format": "text/html",
+        "language": "de",
+        "textDirection": "ltr",
+        "type": "TextualBody",
+        "value": "\u003cp\u003eDer IKEA-Katalog ist mit seinen standardisierten Rauminszenierungen selbst zum visuellen Zitat geworden: Filme, Musikvideos und Serien greifen seine Bildsprache auf, um Wohnlichkeit, Konsum oder Ordnungsfantasien zu beschwören – oder sie adeln, persiflieren und zerlegen sie. Diese Seite versammelt Fälle, in denen der Katalog (\u003ca href=\"https://www.wikidata.org/wiki/Q2941621\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eQ2941621\u003c/a\u003e) in visuellen Medien auftaucht.\u003c/p\u003e\n\u003cp\u003eDie Verweise sind als \u003ca href=\"https://www.w3.org/TR/annotation-model/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eWeb-Annotationen\u003c/a\u003e modelliert und über \u003ca href=\"/pareidolia/ikea-catalog-in-visual-media/annotations.json\"\u003eJSON-LD\u003c/a\u003e abrufbar; die Karten an der Wand werden daraus gerendert.\u003c/p\u003e\n\u003ch2 id=\"fight-club-1999\"\u003eFight Club (1999)\u003c/h2\u003e\n\u003cp\u003eDer Erzähler blättert im Katalog, während Tyler Durden den „IKEA nesting instinct\u0026quot; beschreibt: die Ordnung der Wohnungs-Einrichtung als Ersatzhandlung. Die Szene ist die wohl bekannteste filmische Referenz auf den Katalog.\u003c/p\u003e\n\u003ch2 id=\"röyksopp--remind-me\"\u003eRöyksopp – Remind Me\u003c/h2\u003e\n\u003cp\u003eDas Musikvideo erzählt im Stil von Infografiken und Schaubildern den Lebenslauf eines Mannes – und zitiert dabei unter anderem die typisierte Bildwelt von Katalogen wie dem IKEA-Katalog (ab 0:29).\u003c/p\u003e\n"
+      },
+      "created": "2026-12-10T00:00:00Z",
+      "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/#annotation-remind-me-comment",
+      "motivation": "commenting",
+      "target": {
+        "selector": {
+          "conformsTo": "http://www.w3.org/TR/media-frags/",
+          "type": "FragmentSelector",
+          "value": "t=29"
+        },
+        "source": "https://www.youtube.com/watch?v=iQpXcLD4wHk",
+        "type": "SpecificResource"
+      },
+      "type": "Annotation"
+    },
+    {
+      "body": [
+        {
+          "id": "http://www.wikidata.org/entity/Q190050",
+          "label": "Fight Club – IKEA-Szene"
+        },
+        {
+          "id": "http://www.wikidata.org/entity/Q2941621",
+          "label": "IKEA-Katalog"
+        }
+      ],
+      "created": "2026-12-10T00:00:00Z",
+      "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/#annotation-fight-club-ikea",
+      "motivation": "linking",
+      "target": {
+        "source": "https://www.youtube.com/watch?v=exL51n3py6g",
+        "type": "SpecificResource"
+      },
+      "type": "Annotation"
+    },
+    {
+      "body": {
+        "format": "text/html",
+        "language": "de",
+        "textDirection": "ltr",
+        "type": "TextualBody",
+        "value": "\u003cp\u003eDer IKEA-Katalog ist mit seinen standardisierten Rauminszenierungen selbst zum visuellen Zitat geworden: Filme, Musikvideos und Serien greifen seine Bildsprache auf, um Wohnlichkeit, Konsum oder Ordnungsfantasien zu beschwören – oder sie adeln, persiflieren und zerlegen sie. Diese Seite versammelt Fälle, in denen der Katalog (\u003ca href=\"https://www.wikidata.org/wiki/Q2941621\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eQ2941621\u003c/a\u003e) in visuellen Medien auftaucht.\u003c/p\u003e\n\u003cp\u003eDie Verweise sind als \u003ca href=\"https://www.w3.org/TR/annotation-model/\" target=\"_blank\" rel=\"noopener noreferrer\"\u003eWeb-Annotationen\u003c/a\u003e modelliert und über \u003ca href=\"/pareidolia/ikea-catalog-in-visual-media/annotations.json\"\u003eJSON-LD\u003c/a\u003e abrufbar; die Karten an der Wand werden daraus gerendert.\u003c/p\u003e\n\u003ch2 id=\"fight-club-1999\"\u003eFight Club (1999)\u003c/h2\u003e\n\u003cp\u003eDer Erzähler blättert im Katalog, während Tyler Durden den „IKEA nesting instinct\u0026quot; beschreibt: die Ordnung der Wohnungs-Einrichtung als Ersatzhandlung. Die Szene ist die wohl bekannteste filmische Referenz auf den Katalog.\u003c/p\u003e\n\u003ch2 id=\"röyksopp--remind-me\"\u003eRöyksopp – Remind Me\u003c/h2\u003e\n\u003cp\u003eDas Musikvideo erzählt im Stil von Infografiken und Schaubildern den Lebenslauf eines Mannes – und zitiert dabei unter anderem die typisierte Bildwelt von Katalogen wie dem IKEA-Katalog (ab 0:29).\u003c/p\u003e\n"
+      },
+      "created": "2026-12-10T00:00:00Z",
+      "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/#annotation-fight-club-ikea-comment",
+      "motivation": "commenting",
+      "target": {
+        "source": "https://www.youtube.com/watch?v=exL51n3py6g",
+        "type": "SpecificResource"
+      },
+      "type": "Annotation"
+    }
+  ],
+  "partOf": {
+    "id": "https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/",
+    "label": "IKEA-Katalog in visuellen Medien",
+    "language": "de",
+    "type": "AnnotationCollection"
+  },
+  "type": "AnnotationPage"
+}
