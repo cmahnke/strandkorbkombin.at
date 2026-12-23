@@ -30,10 +30,18 @@ interface Annotation {
   target?: SpecificResource | string;
 }
 
-interface AnnotationPage {
+/*
+ * The board serves an AnnotationCollection (not an AnnotationPage):
+ * the depicted object is stated once as the collection's body, and
+ * membership in items means "this clip depicts it".
+ */
+interface AnnotationCollection {
   '@context'?: string | string[];
   id?: string;
   type?: string;
+  label?: string;
+  total?: number;
+  body?: BodyResource;
   items?: Annotation[];
 }
 
@@ -266,9 +274,9 @@ function renderCrazywall(): void {
   if (!script || !board) {
     return;
   }
-  let page: AnnotationPage;
+  let page: AnnotationCollection;
   try {
-    page = JSON.parse(script.textContent || '{}') as AnnotationPage;
+    page = JSON.parse(script.textContent || '{}') as AnnotationCollection;
   } catch {
     return;
   }

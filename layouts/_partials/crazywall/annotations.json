@@ -3,12 +3,6 @@
 {{- $items := slice -}}
 {{- if $cw -}}
   {{- $pageIRI := $page.Permalink -}}
-  {{- $targetEntity := "" -}}
-  {{- $targetLabel := "" -}}
-  {{- with $cw.target -}}
-    {{- $targetEntity = .wikidata -}}
-    {{- $targetLabel = .label | default "IKEA-Katalog" -}}
-  {{- end -}}
   {{- range $a := $cw.annotations -}}
     {{- $url := $a.url -}}
     {{- $videoID := "" -}}
@@ -17,32 +11,25 @@
     {{- else -}}
       {{- $videoID = replaceRE `.*[?&]v=([\w-]+).*` "$1" $url -}}
     {{- end -}}
+    {{- /* The clip is the annotated resource */ -}}
     {{- $target := dict "type" "SpecificResource" "source" $url -}}
     {{- with $a.start -}}
       {{- if gt . 0 -}}
         {{- $target = merge $target (dict "selector" (dict "type" "FragmentSelector" "conformsTo" "http://www.w3.org/TR/media-frags/" "value" (printf "t=%d" .))) -}}
       {{- end -}}
     {{- end -}}
-    {{- $bodies := slice -}}
-    {{- with $a.wikidata -}}
-      {{- $bodies = $bodies | append (dict
-        "id" (printf "http://www.wikidata.org/entity/%s" .)
-        "label" ($a.label | default $videoID)
-      ) -}}
-    {{- end -}}
-    {{- with $targetEntity -}}
-      {{- $bodies = $bodies | append (dict
-        "id" (printf "http://www.wikidata.org/entity/%s" .)
-        "label" $targetLabel
-      ) -}}
-    {{- end -}}
+    {{- /* The item's own entity; the depicted object is stated once
+           on the collection, membership means "depicts" */ -}}
     {{- $annotationID := printf "%s#annotation-%s" $pageIRI ($a.id | default $videoID) -}}
     {{- $items = $items | append (dict
       "id" $annotationID
       "type" "Annotation"
       "motivation" "linking"
       "created" ($page.Date.Format "2006-01-02T15:04:05Z07:00")
-      "body" $bodies
+      "body" (dict
+        "id" (printf "http://www.wikidata.org/entity/%s" $a.wikidata)
+        "label" ($a.label | default $videoID)
+      )
       "target" $target
     ) -}}
     {{- $items = $items | append (dict
@@ -55,18 +42,28 @@
         "value" $page.Content
         "format" "text/html"
         "language" site.Language.Lang
-        "textDirection" site.Language.LanguageDirection
+        "textDirection" site.Language.Direction
       )
       "target" $target
     ) -}}
   {{- end -}}
 {{- end -}}
-{{- return dict
+{{- $collection := dict
   "@context" "http://www.w3.org/ns/anno.jsonld"
-  "id" (printf "%sannotations.json" $page.Permalink)
-  "type" "AnnotationPage"
+  "id" $page.Permalink
+  "type" "AnnotationCollection"
+  "label" $page.Title
+  "language" site.Language.Lang
   "creator" (dict "id" site.BaseURL "type" "Organization" "name" site.Title "homepage" site.BaseURL)
   "generator" (dict "id" "https://gohugo.io/" "type" "Software" "name" "Hugo")
-  "partOf" (dict "id" $page.Permalink "type" "AnnotationCollection" "label" $page.Title "language" (site.Language.Lang))
+  "total" (len $items)
   "items" $items
 -}}
+{{- with $cw.target -}}
+  {{- /* The depicted object, carried once at collection level */ -}}
+  {{- $collection = merge $collection (dict "body" (dict
+    "id" (printf "http://www.wikidata.org/entity/%s" .wikidata)
+    "label" (.label | default .wikidata)
+  )) -}}
+{{- end -}}
+{{- return $collection -}}

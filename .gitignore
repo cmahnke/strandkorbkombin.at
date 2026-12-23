@@ -26,3 +26,7 @@ static/images/cm.svg
 !Source File/Mocks/coursepack/demo/package.json
 Source File/Mocks/coursepack/dist/
 Source File/Mocks/coursepack/demo/dist/
+
+# Experiments (shared Vite playground)
+!Source File/Experiments/package.json
+Source File/Experiments/*/dist/
