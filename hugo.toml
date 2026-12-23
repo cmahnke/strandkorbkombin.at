@@ -10,7 +10,7 @@ enableRobotsTXT = true
   unsafe = true
 
 [languages.de]
-  languageDirection = 'ltr'
+  direction = 'ltr'
 
 [outputs]
   home = ['html', 'rss']
