@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Pareidolia on Strandkorb-Kombinat</title>
+		<link>https://strandkorbkombin.at/pareidolia/</link>
+		<description>Recent content in Pareidolia on Strandkorb-Kombinat</description>
+		<generator>Hugo</generator>
+		<language>de-DE</language>
+		
+			<managingEditor>mail@christianmahnke.de (Christian Mahnke)</managingEditor>
+		
+		
+			<webMaster>mail@christianmahnke.de (Christian Mahnke)</webMaster>
+		
+		
+		
+			<lastBuildDate>Thu, 10 Dec 2026 00:00:00 +0000</lastBuildDate>
+		
+			<atom:link href="https://strandkorbkombin.at/pareidolia/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>IKEA-Katalog in visuellen Medien</title>
+				<link>https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/</link>
+				<pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate><author>mail@christianmahnke.de (Christian Mahnke)</author>
+				<guid>https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/</guid>
+				<description>&lt;p&gt;Der IKEA-Katalog ist mit seinen standardisierten Rauminszenierungen selbst zum visuellen Zitat geworden: Filme, Musikvideos und Serien greifen seine Bildsprache auf, um Wohnlichkeit, Konsum oder Ordnungsfantasien zu beschwören – oder sie adeln, persiflieren und zerlegen sie. Diese Seite versammelt Fälle, in denen der Katalog (&lt;a href=&#34;https://www.wikidata.org/wiki/Q2941621&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;Q2941621&lt;/a&gt;) in visuellen Medien auftaucht.&lt;/p&gt;&#xA;&lt;p&gt;Die Verweise sind als &lt;a href=&#34;https://www.w3.org/TR/annotation-model/&#34; target=&#34;_blank&#34; rel=&#34;noopener noreferrer&#34;&gt;Web-Annotationen&lt;/a&gt; modelliert und über &lt;a href=&#34;https://strandkorbkombin.at/pareidolia/ikea-catalog-in-visual-media/annotations.json&#34;&gt;JSON-LD&lt;/a&gt; abrufbar; die Karten an der Wand werden daraus gerendert.&lt;/p&gt;&#xA;&lt;h2 id=&#34;fight-club-1999&#34;&gt;Fight Club (1999)&lt;/h2&gt;&#xA;&lt;p&gt;Der Erzähler blättert im Katalog, während Tyler Durden den „IKEA nesting instinct&amp;quot; beschreibt: die Ordnung der Wohnungs-Einrichtung als Ersatzhandlung. Die Szene ist die wohl bekannteste filmische Referenz auf den Katalog.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
